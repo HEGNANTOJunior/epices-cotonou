@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>  
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact & Validation - ÉPICES COTONOU</title>
+    <meta name="description" content="Contactez-nous, envoyez votre pièce d'identité et validez votre commande ou inscription à la Tontine.">
+    <meta name="author" content="HEGNANTO CHRIST JUNIOR">
+    
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #f4f6f8; color: #333; }
+
+        /* Header & Navigation */
+        header { background-color: #ffffff; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 5%; max-width: 1200px; margin: auto; flex-wrap: wrap; gap: 10px; }
+        .logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo { width: 70px; height: auto; border-radius: 8px; }
+        .brand-title { color: #8B0000; font-size: 22px; font-weight: bold; }
+
+        .search-box { flex: 1; max-width: 400px; display: flex; min-width: 250px; }
+        .search-box input { width: 100%; padding: 10px; border: 2px solid #8B0000; border-radius: 5px 0 0 5px; outline: none; }
+        .search-box button { background: #8B0000; color: white; border: none; padding: 0 15px; border-radius: 0 5px 5px 0; cursor: pointer; font-weight: bold; }
+
+        nav { background-color: #8B0000; }
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 20px; padding: 10px; margin: 0; flex-wrap: wrap; }
+        nav a { text-decoration: none; color: #ffffff; font-weight: bold; font-size: 14px; transition: color 0.3s; }
+        nav a:hover, nav a.active { color: #ffca28; }
+
+        /* Conteneur principal Formulaire */
+        .container { max-width: 680px; margin: 30px auto; padding: 0 15px; }
+
+        .form-card { background: #ffffff; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); border-top: 5px solid #8B0000; }
+        .form-title { color: #8B0000; font-size: 22px; font-weight: bold; text-align: center; margin-bottom: 8px; }
+        .form-subtitle { text-align: center; font-size: 13px; color: #666; margin-bottom: 25px; line-height: 1.4; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: #444; }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 11px; border: 1px solid #ccc; border-radius: 6px; font-size: 14px; outline: none; background: #fff; }
+        .form-group input[type="file"] { padding: 6px; background: #f9f9f9; cursor: pointer; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #8B0000; }
+
+        .auth-note { font-size: 11px; font-style: italic; color: #2e7d32; background: #e8f5e9; padding: 8px 10px; border-radius: 4px; margin-top: 5px; border-left: 3px solid #2e7d32; line-height: 1.3; }
+
+        .btn-container { display: flex; gap: 10px; margin-top: 25px; }
+        .btn-submit { background-color: #25D366; color: white; padding: 13px; border: none; border-radius: 6px; flex: 2; font-size: 15px; cursor: pointer; font-weight: bold; transition: background 0.2s; }
+        .btn-submit:hover { background-color: #1ebc57; }
+        .btn-reset { background-color: #777; color: white; padding: 13px; border: none; border-radius: 6px; flex: 1; font-size: 14px; cursor: pointer; font-weight: bold; }
+        .btn-reset:hover { background-color: #555; }
+
+        /* Message de statut */
+        #statusMessage { display: none; margin-top: 20px; padding: 12px; border-radius: 6px; text-align: center; font-weight: bold; font-size: 13px; }
+        .loading { background-color: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        footer { background: #222; color: white; text-align: center; padding: 25px 15px; margin-top: 50px; font-size: 13px; }
+        footer a { color: #ffca28; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <a href="index.html" class="logo-container">
+                <img src="img/logo.png" alt="Logo Épices Cotonou" class="logo" onerror="this.src='https://via.placeholder.com/70/8B0000/FFFFFF?text=Épices'">
+                <span class="brand-title">ÉPICES COTONOU</span>
+            </a>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Rechercher épices, légumes, fruits, tontine...">
+                <button type="button">🔍</button>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="index.html#tontine">Tontine de Vivres</a></li>
+                <li><a href="produits.html">Produits Disponibles</a></li>
+                <li><a href="legumes.html">Légumes Frais</a></li>
+                <li><a href="contact.html" class="active">Contact & Inscription</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="form-card">
+            <h1 class="form-title">VALIDATION & PRICING DOSSIER</h1>
+            <p class="form-subtitle">Remplissez ce formulaire et joignez votre pièce d'identité pour transmettre votre commande directement sur notre WhatsApp.</p>
+
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="nominput">Nom & Prénom *</label>
+                    <input type="text" id="nominput" placeholder="Ex: Dossou Jean" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="emailinput">Adresse Email *</label>
+                    <input type="email" id="emailinput" placeholder="exemple@mail.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telinput">Numéro WhatsApp *</label>
+                    <input type="tel" id="telinput" placeholder="Ex: 01 95 00 00 00" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="adresseinput">Adresse / Quartier de résidence</label>
+                    <input type="text" id="adresseinput" placeholder="Ex: Cotonou, Cadjehoun">
+                </div>
+
+                <div class="form-group">
+                    <label for="typepiece">Type de Pièce d'identité *</label>
+                    <select id="typepiece" required>
+                        <option value="">-- Sélectionnez votre pièce officielle --</option>
+                        <option value="CIP">CIP (Certificat d'Identification Personnelle)</option>
+                        <option value="Carte Nationale d'Identité Biométrique">Carte Nationale d'Identité Biométrique</option>
+                        <option value="Passeport">Passeport biométrique</option>
+                        <option value="Permis de conduire">Permis de conduire</option>
+                        <option value="Carte de résident / CIP Étranger">Carte de résident / CIP Étranger</option>
+                        <option value="Autre pièce officielle">Autre pièce officielle reconnue</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pieceinput">Photo de votre Pièce d'identité *</label>
+                    <input type="file" id="pieceinput" accept="image/*" required>
+                    <div class="auth-note">🔒 <strong>Garantie Sécurité :</strong> La photo sert uniquement à valider la conformité de votre dossier de tontine ou commande.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageinput">Votre Message / Précisions Commande ou Tontine *</label>
+                    <textarea id="messageinput" rows="4" placeholder="Précisez votre commande ou votre souhait de souscription tontine..." required></textarea>
+                </div>
+
+                <div class="btn-container">
+                    <button type="submit" id="submitBtn" class="btn-submit">🚀 Transmettre la commande</button>
+                    <button type="reset" class="btn-reset">Annuler</button>
+                </div>
+
+                <div id="statusMessage"></div>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <strong>ÉPICES COTONOU</strong> - Tous droits réservés.</p>
+        <p>Conçu par HEGNANTO CHRIST JUNIOR | <a href="contact.html">Nous contacter</a></p>
+    </footer>
+
+    <script>
+        // Votre numéro au format international (2290196496058)
+        const MON_NUMERO_WHATSAPP = "2290196496058";
+
+        // Pré-remplissage dynamique selon l'URL (ex: ?produit=Gboma_Frais)
+        window.addEventListener('DOMContentLoaded', function() {
+            var urlParams = new URLSearchParams(window.location.search);
+            var produitSelectionne = urlParams.get('produit');
+            if (produitSelectionne) {
+                var nomPropre = decodeURIComponent(produitSelectionne).replace(/_/g, ' ');
+                document.getElementById('messageinput').value = "Bonjour, je souhaite commander / m'inscrire pour : " + nomPropre;
+            }
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            var statusDiv = document.getElementById('statusMessage');
+            var submitBtn = document.getElementById('submitBtn');
+
+            var nom = document.getElementById('nominput').value;
+            var email = document.getElementById('emailinput').value;
+            var telClient = document.getElementById('telinput').value;
+            var adresse = document.getElementById('adresseinput').value || "Non precisee";
+            var typePiece = document.getElementById('typepiece').value;
+            var message = document.getElementById('messageinput').value;
+            var pieceInput = document.getElementById('pieceinput');
+
+            if (!typePiece) {
+                alert("Veuillez sélectionner un type de pièce d'identité valide.");
+                return;
+            }
+
+            if (pieceInput.files.length === 0) {
+                alert("Veuillez impérativement joindre la photo de votre pièce d'identité.");
+                return;
+            }
+
+            statusDiv.className = 'loading';
+            statusDiv.style.display = 'block';
+            statusDiv.innerText = "⏳ Envoi de la photo de votre pièce...";
+            submitBtn.disabled = true;
+
+            let idCardUrl = "Lien non genere";
+
+            // Envoi de l'image sur le serveur tmpfiles
+            try {
+                const formData = new FormData();
+                formData.append('file', pieceInput.files[0]);
+
+                const uploadRes = await fetch('https://tmpfiles.org/api/v1/upload', {
+                    method: 'POST',
+                    body: formData
+                });
+                const uploadData = await uploadRes.json();
+                if (uploadData && uploadData.data && uploadData.data.url) {
+                    idCardUrl = uploadData.data.url.replace('tmpfiles.org/', 'tmpfiles.org/dl/');
+                }
+            } catch (err) {
+                console.error("Erreur d'envoi de photo :", err);
+            }
+
+            statusDiv.innerText = "⏳ Ouverture de WhatsApp...";
+
+            // Formatage propre du message
+            let texteCommande = "*NOUVEAU DOSSIER - EPICES COTONOU*\n\n";
+            texteCommande += "*Client :* " + nom + "\n";
+            texteCommande += "*Email :* " + email + "\n";
+            texteCommande += "*Telephone Client :* " + telClient + "\n";
+            texteCommande += "*Adresse :* " + adresse + "\n";
+            texteCommande += "*Type de Piece :* " + typePiece + "\n";
+            texteCommande += "*PHOTO PIECE D IDENTITE :*\n" + idCardUrl + "\n\n";
+            texteCommande += "*Message / Details :*\n" + message;
+
+            // URL API universelle
+            const urlWhatsApp = "https://api.whatsapp.com/send?phone=" + MON_NUMERO_WHATSAPP + "&text=" + encodeURIComponent(texteCommande);
+
+            statusDiv.className = 'success';
+            statusDiv.innerText = "✅ Cliquez sur 'Envoyer' dans WhatsApp !";
+
+            setTimeout(function() {
+                // Ouvre WhatsApp dans l'application ou navigateur externe sans erreur de protocole
+                window.open(urlWhatsApp, '_blank');
+                submitBtn.disabled = false;
+            }, 600);
+        });
+    </script>
+
+</body>
+</html>
